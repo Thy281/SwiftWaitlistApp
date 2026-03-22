@@ -104,7 +104,11 @@ export async function adminRoutes(app: FastifyInstance) {
     });
   });
 
-  app.patch("/api/admin/leads/:id/accept", async (request, reply) => {
+  app.patch("/api/admin/leads/:id/accept", {
+    schema: {
+      body: false,
+    },
+  }, async (request, reply) => {
     const { id } = paramsSchema.parse(request.params);
 
     const lead = await prisma.lead.update({
@@ -124,7 +128,11 @@ export async function adminRoutes(app: FastifyInstance) {
     return reply.send({ success: true, lead });
   });
 
-  app.patch("/api/admin/leads/:id/reject", async (request, reply) => {
+  app.patch("/api/admin/leads/:id/reject", {
+    schema: {
+      body: false,
+    },
+  }, async (request, reply) => {
     const { id } = paramsSchema.parse(request.params);
 
     const lead = await prisma.lead.update({
@@ -143,7 +151,11 @@ export async function adminRoutes(app: FastifyInstance) {
     return reply.send({ success: true, lead });
   });
 
-  app.patch("/api/admin/leads/:id/revert", async (request, reply) => {
+  app.patch("/api/admin/leads/:id/revert", {
+    schema: {
+      body: false,
+    },
+  }, async (request, reply) => {
     const { id } = paramsSchema.parse(request.params);
 
     const lead = await prisma.lead.update({
@@ -162,7 +174,6 @@ export async function adminRoutes(app: FastifyInstance) {
 
     return reply.send({ success: true, lead });
   });
-
   app.post("/api/admin/leads/accept-batch", async (request, reply) => {
     const { count } = batchAcceptSchema.parse(request.body);
 

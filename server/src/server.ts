@@ -12,6 +12,14 @@ const app = Fastify({
 
 await app.register(cors, {
   origin: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+});
+
+app.addContentTypeParser("application/json", (request, body, done) => {
+  if (Buffer.isBuffer(body) && body.length === 0) {
+    return done(null, {});
+  }
+  done(null, body);
 });
 
 registerErrorHandler(app);
